@@ -1,0 +1,15 @@
+name: External Trigger Local Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  local-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run external trigger local tests
+        run: |
+          chmod +x ./test/run_external_trigger_local_tests.sh
+          bash ./test/run_external_trigger_local_tests.sh
