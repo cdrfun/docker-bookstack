@@ -1,6 +1,9 @@
 name: External Trigger Local Test
 
 on:
+  push:
+    branches:
+      - test
   workflow_dispatch:
 
 jobs:
