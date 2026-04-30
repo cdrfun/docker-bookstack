@@ -4,6 +4,11 @@ set -euo pipefail
 WORKDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SCRIPT="$WORKDIR/external_trigger_local_test.sh"
 
+cleanup() {
+  rm -f "$WORKDIR/rss-fresh.rss" "$WORKDIR/rss-old.rss" "$WORKDIR/rss-no-pubdate.rss"
+}
+trap cleanup EXIT
+
 if [ ! -x "$SCRIPT" ]; then
   chmod +x "$SCRIPT" || true
 fi
@@ -40,6 +45,22 @@ cat > "$WORKDIR/rss-old.rss" <<EOF
       <link>https://codeberg.org/bookstack/bookstack/releases/tag/v1.9.9</link>
       <description>Release notes</description>
       <pubDate>${old_date}</pubDate>
+    </item>
+  </channel>
+</rss>
+EOF
+
+cat > "$WORKDIR/rss-no-pubdate.rss" <<EOF
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+  <channel>
+    <title>bookstack releases</title>
+    <link>https://codeberg.org/bookstack/bookstack/releases</link>
+    <description>Latest releases</description>
+    <item>
+      <title>BookStack v1.10.0</title>
+      <link>https://codeberg.org/bookstack/bookstack/releases/tag/v1.10.0</link>
+      <description>Release notes</description>
     </item>
   </channel>
 </rss>
